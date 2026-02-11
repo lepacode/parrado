@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Esquiu - Presupuesto Infantil Full Niños</title>
+    <link rel="stylesheet" href="css/infantil.css">
+</head>
+
+<body>
+
+    <header>
+        <h1 class="header__titulo">La Esquiu Social & Eventos</h1>
+    </header>
+
+    <main id="app">
+        <!-- SECCION 1: DATOS -->
+        <section class="seccion">
+            <div class="seccion__contenido">
+                <h2 class="seccion__titulo">DATOS DEL EVENTO</h2>
+                <div class="formulario__campo">
+                    <label class="formulario__etiqueta">Nombre del Cliente</label>
+                    <input type="text" class="formulario__input" id="input__nombre" placeholder="Nombre completo">
+                    <span class="formulario__error" id="error__nombre"></span>
+                </div>
+                <div class="formulario__campo">
+                    <label class="formulario__etiqueta">Fecha del Evento</label>
+                    <input type="date" class="formulario__input" id="input__fecha">
+                    <span class="formulario__error" id="error__fecha"></span>
+                </div>
+                <div class="formulario__campo">
+                    <label class="formulario__etiqueta">WhatsApp (SIN CERO NI 15)</label>
+                    <input type="number" class="formulario__input" id="input__whatsapp" placeholder="Ej: 3815411429">
+                    <span class="formulario__error" id="error__whatsapp"></span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="formulario__campo">
+                        <label class="formulario__etiqueta">Cant. Niños</label>
+                        <input type="number" class="formulario__input" id="input__ninos" value="0" min="0">
+                    </div>
+                    <div class="formulario__campo">
+                        <label class="formulario__etiqueta">Cant. Grandes</label>
+                        <input type="number" class="formulario__input" id="input__grandes" value="0" min="0">
+                    </div>
+                </div>
+                <span class="formulario__error" id="error__invitados"></span>
+            </div>
+        </section>
+
+        <!-- SECCION 2: DETALLE INFANTIL -->
+        <section class="seccion" id="sec__detalle" aria-disabled="true">
+            <div class="seccion__overlay"><span class="overlay__mensaje">Complete los datos arriba</span></div>
+            <div class="seccion__contenido">
+                <h2 class="seccion__titulo">PRESUPUESTO FULL NIÑOS</h2>
+
+                <span class="detalle__titulo">EL MENÚ NIÑOS INCLUYE:</span>
+                <ul class="detalle__lista">
+                    <li class="detalle__item">Papitas Fritas</li>
+                    <li class="detalle__item">Palitos Salados</li>
+                    <li class="detalle__item">Chizitos</li>
+                    <li class="detalle__item">Hamburguesas / Panchitos</li>
+                    <li class="detalle__item">Palito Helado</li>
+                    <li class="detalle__item">Gaseosas Libres (Coca Cola)</li>
+                </ul>
+
+                <span class="detalle__titulo">DIVERSIÓN INCLUIDA:</span>
+                <ul class="detalle__lista">
+                    <li class="detalle__item">Animación con juegos (2 hs)</li>
+                    <li class="detalle__item">Pelotero Grande (6x4)</li>
+                    <li class="detalle__item">Pelotero Chico (3x3)</li>
+                    <li class="detalle__item">Metegol</li>
+                </ul>
+
+                <h2 class="seccion__titulo" style="margin-top: 2rem;">MENÚ PARA GRANDES</h2>
+                <ul class="info__lista">
+                    <li class="info__item">Sándwiches de Miga (J/Q, Ternera/Q).</li>
+                    <li class="info__item">Pizzetas Gourmet y Empanadas de Carne/Pollo.</li>
+                    <li class="info__item">Recepción: Pierna de Cerdo.</li>
+                    <li class="info__item">Postre: Copa Helada c/colchón frutas.</li>
+                </ul>
+
+                <h2 class="seccion__titulo" style="margin-top: 2rem;">ADICIONALES</h2>
+                <div class="opciones__grid" id="grid__adicionales">
+                    <!-- JS Inyecta Checkboxes -->
+                </div>
+
+                <div class="clausula__lista">
+                    <div class="clausula__item">Duración del evento: 4 HS.</div>
+                    <div class="clausula__item">Presupuesto válido hasta 01/02/2026.</div>
+                    <div class="clausula__item">Seña del 25% del total del Evento.</div>
+                    <div class="clausula__item">Cancelación total 10 días antes.</div>
+                    <div class="clausula__item">Vajilla básica (1 copa por persona).</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer__main_row">
+            <div class="footer__col">
+                <span class="footer__label">TOTAL PRESUPUESTO</span>
+                <p class="footer__monto" id="total__final">$0</p>
+                <span class="footer__subtitulo" id="total__breakdown">0 Niños / 0 Adultos</span>
+            </div>
+
+            <div class="footer__col" style="text-align: right; justify-content: flex-end;">
+                <span class="footer__validez">Válido hasta 01/02/2026</span>
+            </div>
+        </div>
+
+        <button class="btn__enviar" id="btn__whatsapp" disabled>GUARDAR PRESUPUESTO</button>
+    </footer>
+
+
+    <script src="js/infantil.js"></script>
+</body>
+
+</html>

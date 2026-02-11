@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Esquiú - Panel de Control</title>
+    <link rel="stylesheet" href="css/config.css">
+</head>
+
+<body>
+
+    <div class="app_container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar__header">LA ESQUIÚ ADMIN</div>
+            <nav class="sidebar__nav" id="sidebar_nav">
+                <button class="nav__item nav__item_active" data-tab="config">Config. General</button>
+                <button class="nav__item" data-tab="plato_principal">PLATO PRINCIPAL</button>
+                <button class="nav__item" data-tab="promo_fiesta">PROMO FIESTA</button>
+                <button class="nav__item" data-tab="lunch">LUNCH</button>
+                <button class="nav__item" data-tab="infantil">INFANTIL</button>
+                <button class="nav__item" data-tab="quince">15 AÑOS</button>
+                <button class="nav__item" data-tab="s1">SOLAPA 1</button>
+                <button class="nav__item" data-tab="s2">SOLAPA 2</button>
+                <button class="nav__item" data-tab="s3">SOLAPA 3</button>
+                <button class="nav__item" data-tab="s4">SOLAPA 4</button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main" id="main_content">
+
+            <!-- SECCION: CONFIG GENERAL -->
+            <section id="config" class="section section_active">
+                <div class="header">
+                    <h1 class="header__title">Configuración Global</h1>
+                </div>
+                <div class="card">
+                    <div class="grid">
+                        <div class="field">
+                            <label class="field__label">Nombre del Establecimiento</label>
+                            <input type="text" class="field__input" value="La Esquiu Social & Eventos">
+                        </div>
+
+                        <div class="field">
+                            <label class="field__label">Fecha de Validez General</label>
+                            <input type="date" class="field__input" value="2026-02-01">
+                        </div>
+                    </div>
+                </div>
+                <div class="info_box">
+                    <strong>Nota:</strong>
+                    <ul>
+                        <li>Estos datos afectan a todos los presupuestos generados.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- SECCION: PLATO PRINCIPAL -->
+            <section id="plato_principal" class="section">
+                <div class="header">
+                    <h1 class="header__title">Modelo: Plato Principal</h1>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">Configuración de Salón</h2>
+                    <div class="grid">
+                        <div class="field">
+                            <label class="field__label">Precio Alquiler</label>
+                            <input type="number" class="field__input" value="600000">
+                        </div>
+                        <div class="field">
+                            <label class="field__label">Mínimo para Bonificación</label>
+                            <input type="number" class="field__input" value="100">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card__title">
+                        <span>Tipos de Menú / Tarjetas</span>
+                        <button class="btn btn_primary" onclick="addNewMenu()">+ Agregar Nuevo Menú</button>
+                    </div>
+                    <div id="menus_container"></div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">Recepción (Checklist Opciones)</h2>
+                    <div class="list_editor" id="list_recepcion"></div>
+                    <button class="btn btn_primary" style="margin-top: 1rem;" onclick="addItem('list_recepcion')">+
+                        Agregar Opción</button>
+                </div>
+            </section>
+
+            <!-- SECCION: PROMO FIESTA -->
+            <section id="promo_fiesta" class="section">
+                <div class="header">
+                    <h1 class="header__title">Modelo: Promo Fiesta</h1>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">Costos Promo Fiesta</h2>
+                    <div class="grid">
+                        <div class="field">
+                            <label class="field__label">Precio Tarjeta Individual ($)</label>
+                            <input type="number" class="field__input" value="31900">
+                        </div>
+                        <div class="field">
+                            <label class="field__label">Precio Alquiler Salón ($)</label>
+                            <input type="number" class="field__input" value="600000">
+                        </div>
+                        <div class="field">
+                            <label class="field__label">Mínimo para Bonificación (Tarjetas)</label>
+                            <input type="number" class="field__input" value="100">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">Bocaditos</h2>
+                    <div class="list_editor" id="promo_bocaditos"></div>
+                    <button class="btn btn_primary" style="margin-top: 1rem;" onclick="addItem('promo_bocaditos')">+
+                        Agregar Bocadito</button>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">Islas</h2>
+                    <div class="list_editor" id="promo_islas"></div>
+                    <button class="btn btn_primary" style="margin-top: 1rem;" onclick="addItem('promo_islas')">+ Agregar
+                        Isla</button>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">Lunch en Mesa</h2>
+                    <div class="list_editor" id="promo_lunch_mesa"></div>
+                    <button class="btn btn_primary" style="margin-top: 1rem;" onclick="addItem('promo_lunch_mesa')">+
+                        Agregar Item Lunch</button>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">Condiciones Específicas</h2>
+                    <div class="list_editor" id="promo_condiciones"></div>
+                    <button class="btn btn_primary" style="margin-top: 1rem;" onclick="addItem('promo_condiciones')">+
+                        Agregar Condición</button>
+                </div>
+            </section>
+
+            <!-- SECCION: LUNCH -->
+            <section id="lunch" class="section">
+                <div class="header">
+                    <h1 class="header__title">Modelo: Lunch Premium</h1>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">Configuración de Costos y Tiempos</h2>
+                    <div class="grid">
+                        <div class="field">
+                            <label class="field__label">Precio por Persona ($)</label>
+                            <input type="number" class="field__input" value="43000">
+                        </div>
+                        <div class="field">
+                            <label class="field__label">Precio Alquiler Salón ($)</label>
+                            <input type="number" class="field__input" value="400000">
+                        </div>
+                        <div class="field">
+                            <label class="field__label">Mínimo para Bonificación (Tarjetas)</label>
+                            <input type="number" class="field__input" value="90">
+                        </div>
+                        <div class="field">
+                            <label class="field__label">Duración del Evento (Horas)</label>
+                            <input type="text" class="field__input" value="6 HS">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">Recepción</h2>
+                    <div class="list_editor" id="lunch_recepcion"></div>
+                    <button class="btn btn_primary" style="margin-top: 1rem;" onclick="addItem('lunch_recepcion')">+
+                        Agregar Opción Recepción</button>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">En Mesa</h2>
+                    <div class="list_editor" id="lunch_mesa"></div>
+                    <button class="btn btn_primary" style="margin-top: 1rem;" onclick="addItem('lunch_mesa')">+ Agregar
+                        Opción en Mesa</button>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">Postre</h2>
+                    <div class="list_editor" id="lunch_postre"></div>
+                    <button class="btn btn_primary" style="margin-top: 1rem;" onclick="addItem('lunch_postre')">+
+                        Agregar Opción Postre</button>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">Condiciones y Notas</h2>
+                    <div class="list_editor" id="lunch_condiciones"></div>
+                    <button class="btn btn_primary" style="margin-top: 1rem;" onclick="addItem('lunch_condiciones')">+
+                        Agregar Condición</button>
+                </div>
+            </section>
+
+            <!-- SECCION: INFANTIL -->
+            <section id="infantil" class="section">
+                <div class="header">
+                    <h1 class="header__title">Modelo: Infantil Full Niños 2026</h1>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">Presupuesto Full Niños</h2>
+                    <div class="grid">
+                        <div class="field">
+                            <label class="field__label">Precio Promo Base ($)</label>
+                            <input type="number" class="field__input" value="190000">
+                        </div>
+                        <div class="field">
+                            <label class="field__label">Cantidad Chicos Base</label>
+                            <input type="number" class="field__input" value="20">
+                        </div>
+                    </div>
+
+                    <div class="grid"
+                        style="margin-top: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                        <div class="field">
+                            <label class="field__label">Menú Niños (Listado)</label>
+                            <div class="list_editor" id="infantil_menu_ninos"></div>
+                            <button class="btn btn_primary" style="margin-top:0.5rem"
+                                onclick="addItem('infantil_menu_ninos')">+ Item Menú</button>
+                        </div>
+                        <div class="field">
+                            <label class="field__label">Animación y Juegos</label>
+                            <div class="list_editor" id="infantil_juegos"></div>
+                            <button class="btn btn_primary" style="margin-top:0.5rem"
+                                onclick="addItem('infantil_juegos')">+ Item Juego</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">Menú Para Grandes</h2>
+                    <div class="grid">
+                        <div class="field">
+                            <label class="field__label">Precio por Persona ($)</label>
+                            <input type="number" class="field__input" value="33900">
+                        </div>
+                        <div class="field">
+                            <label class="field__label">Duración Evento</label>
+                            <input type="text" class="field__input" value="4 HS">
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem;">
+                        <label class="field__label" style="display:block; margin-bottom:0.5rem">Detalle Menú
+                            Adultos</label>
+                        <div class="list_editor" id="infantil_menu_adultos"></div>
+                        <button class="btn btn_primary" style="margin-top: 0.5rem;"
+                            onclick="addItem('infantil_menu_adultos')">+ Agregar Item Adultos</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">Adicionales</h2>
+                    <div class="list_editor" id="infantil_adicionales"></div>
+                    <button class="btn btn_primary" style="margin-top: 1rem;"
+                        onclick="addItem('infantil_adicionales')">+ Agregar Adicional</button>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">Condiciones y Notas</h2>
+                    <div class="list_editor" id="infantil_condiciones"></div>
+                    <button class="btn btn_primary" style="margin-top: 1rem;"
+                        onclick="addItem('infantil_condiciones')">+ Agregar Condición</button>
+                </div>
+            </section>
+
+            <!-- SECCION: 15 AÑOS (ACTUALIZADA) -->
+            <section id="quince" class="section">
+                <div class="header">
+                    <h1 class="header__title">Modelo: Presupuesto 15 Años</h1>
+                </div>
+
+                <!-- Recepción -->
+                <div class="card">
+                    <h2 class="card__title">Recepción en Mesa Buffet (3 a elección)</h2>
+                    <div class="list_editor" id="quince_recepcion"></div>
+                    <button class="btn btn_primary" style="margin-top: 1rem;" onclick="addItem('quince_recepcion')">+
+                        Agregar Opción Buffet</button>
+                </div>
+
+                <!-- Tarjeta Adolescentes -->
+                <div class="card">
+                    <h2 class="card__title">Tarjeta Adolescentes</h2>
+                    <div id="quince_adolescentes_container" style="display:flex; flex-direction:column; gap:0.5rem;">
+                    </div>
+                    <button class="btn btn_primary" style="margin-top: 1rem;" onclick="addQuinceAdolescente()">+ Agregar
+                        Opción Adolescente</button>
+                </div>
+
+                <!-- Tarjeta Mayores -->
+                <div class="card">
+                    <div class="card__title">
+                        <span>Tarjeta Mayores</span>
+                        <button class="btn btn_primary" onclick="addQuinceMayor()">+ Agregar Opción Mayores</button>
+                    </div>
+                    <div id="quince_mayores_container"></div>
+                </div>
+
+                <!-- Adicionales y Configuración Salón -->
+                <div class="card">
+                    <h2 class="card__title">Adicionales y Configuración Salón</h2>
+                    <div class="grid">
+                        <div class="field">
+                            <label class="field__label">Precio Salón ($)</label>
+                            <input type="number" class="field__input" value="600000">
+                        </div>
+                        <div class="field">
+                            <label class="field__label">Bonificado desde (Tarjetas)</label>
+                            <input type="number" class="field__input" value="100">
+                        </div>
+                    </div>
+                    <br>
+                    <label class="field__label">Items Adicionales (Madrugadores, Islas, Bebidas)</label>
+                    <div class="list_editor" id="quince_adicionales"></div>
+                    <button class="btn btn_primary" style="margin-top: 1rem;" onclick="addItem('quince_adicionales')">+
+                        Agregar Adicional</button>
+                </div>
+
+                <!-- Condiciones -->
+                <div class="card">
+                    <h2 class="card__title">Condiciones y Notas</h2>
+                    <div class="list_editor" id="quince_condiciones"></div>
+                    <button class="btn btn_primary" style="margin-top: 1rem;" onclick="addItem('quince_condiciones')">+
+                        Agregar Condición</button>
+                </div>
+            </section>
+
+            <!-- PLACEHOLDERS SOLAPAS 1-4 -->
+            <section id="s1" class="section">
+                <div class="header">
+                    <h1 class="header__title">Solapa 1</h1>
+                </div>
+                <div class="card">Contenido personalizado para Solapa 1</div>
+            </section>
+            <section id="s2" class="section">
+                <div class="header">
+                    <h1 class="header__title">Solapa 2</h1>
+                </div>
+                <div class="card">Contenido personalizado para Solapa 2</div>
+            </section>
+            <section id="s3" class="section">
+                <div class="header">
+                    <h1 class="header__title">Solapa 3</h1>
+                </div>
+                <div class="card">Contenido personalizado para Solapa 3</div>
+            </section>
+            <section id="s4" class="section">
+                <div class="header">
+                    <h1 class="header__title">Solapa 4</h1>
+                </div>
+                <div class="card">Contenido personalizado para Solapa 4</div>
+            </section>
+
+            <button class="btn btn_primary btn_save" onclick="saveData()">Guardar Cambios</button>
+
+        </main>
+    </div>
+
+
+    <script src="js/config.js"></script>
+</body>
+
+</html>

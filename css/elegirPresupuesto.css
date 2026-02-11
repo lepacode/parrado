@@ -1,0 +1,210 @@
+/* Configuración base */
+:root {
+    --fuente-base: sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--fuente-base);
+    font-size: 1rem;
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow: hidden;
+    background-color: #210219;
+    /* Fondo ultra oscuro para máximo contraste */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.header {
+    background-color: #12121292;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: .5em;
+    margin-bottom: -50px;
+}
+
+.header__title {
+    font-size: 1.1rem;
+    width: clamp(100px, 100%, 400px);
+    justify-content: center;
+    color: #fff;
+}
+
+.header__subtitle {
+    font-size: .9rem;
+    width: clamp(100px, 90%, 400px);
+    justify-content: center;
+    color: #fff;
+}
+
+/* Fondo con movimientos acelerados */
+.fondo_animado {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.luz_difusa {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(7px);
+    opacity: 0.9;
+    will-change: transform, opacity;
+}
+
+/* Esfera 1: Movimiento rápido */
+.luz_uno {
+    width: 90vw;
+    height: 90vw;
+    background: radial-gradient(circle, #8b5cf6 0%, rgba(139, 92, 246, 0) 70%);
+    top: -30%;
+    left: -20%;
+    animation: movimiento_veloz_uno 6s infinite alternate ease-in-out;
+}
+
+/* Esfera 2: Rotación y traslación rápida */
+.luz_dos {
+    width: 80vw;
+    height: 80vw;
+    background: radial-gradient(circle, #0ea5e9 0%, rgba(14, 165, 233, 0) 70%);
+    bottom: -20%;
+    right: -20%;
+    animation: movimiento_veloz_dos 5s infinite alternate-reverse ease-in-out;
+}
+
+/* Esfera 3: Órbita acelerada */
+.luz_tres {
+    width: 70vw;
+    height: 70vw;
+    background: radial-gradient(circle, #f43f5e 0%, rgba(244, 63, 94, 0) 70%);
+    top: 10%;
+    left: 20%;
+    animation: movimiento_veloz_tres 7s infinite linear;
+}
+
+/* Keyframes acelerados para impacto visual */
+@keyframes movimiento_veloz_uno {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translate(30%, 20%) scale(1.3);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-15%, 40%) scale(0.8);
+        opacity: 0.5;
+    }
+}
+
+@keyframes movimiento_veloz_dos {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 1;
+    }
+
+    50% {
+        transform: translate(-40%, -30%) rotate(90deg);
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translate(20%, -50%) rotate(180deg);
+        opacity: 1;
+    }
+}
+
+@keyframes movimiento_veloz_tres {
+    0% {
+        transform: rotate(0deg) translate(20%, 0) scale(1);
+    }
+
+    50% {
+        transform: rotate(180deg) translate(-20%, 15%) scale(1.4);
+    }
+
+    100% {
+        transform: rotate(360deg) translate(20%, 0) scale(1);
+    }
+}
+
+/* Layout principal */
+.contenedor_principal {
+    width: 100%;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 10;
+}
+
+.seccion_botones {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+}
+
+/* Botón con Glassmorphism reforzado */
+.boton_accion {
+    width: clamp(100px, 90%, 380px);
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.267);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: center;
+    user-select: none;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    transition-property: background-color, transform, border-color, box-shadow;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-out;
+    text-decoration: none;
+}
+
+.boton_accion:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.03);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 8px 32px 0 rgba(255, 255, 255, 0.1);
+}
+
+.boton_accion:active {
+    transform: scale(0.97);
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* SOLAPAS */
+.boton_solapa {
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 400;
+    border-style: solid;
+}

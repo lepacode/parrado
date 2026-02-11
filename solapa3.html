@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Esquiu - Presupuesto Solapa 1</title>
+    <link rel="stylesheet" href="css/solapa3.css">
+</head>
+
+<body>
+
+    <header>
+        <h1 class="header__titulo">La Esquiu Social & Eventos</h1>
+    </header>
+
+    <main id="app">
+        <!-- SECCION 1: DATOS -->
+        <section class="seccion">
+            <div class="seccion__contenido">
+                <h2 class="seccion__titulo">DATOS DEL EVENTO</h2>
+                <div class="formulario__campo">
+                    <label class="formulario__etiqueta">Nombre del Cliente</label>
+                    <input type="text" class="formulario__input" id="input__nombre" placeholder="Nombre completo">
+                    <span class="formulario__error" id="error__nombre"></span>
+                </div>
+                <div class="formulario__campo">
+                    <label class="formulario__etiqueta">Fecha del Evento</label>
+                    <input type="date" class="formulario__input" id="input__fecha">
+                    <span class="formulario__error" id="error__fecha"></span>
+                </div>
+                <div class="formulario__campo">
+                    <label class="formulario__etiqueta">WhatsApp (SIN CERO NI 15)</label>
+                    <input type="number" class="formulario__input" id="input__whatsapp" placeholder="Ej: 3815411429">
+                    <span class="formulario__error" id="error__whatsapp"></span>
+                </div>
+                <div class="formulario__campo">
+                    <label class="formulario__etiqueta">Cantidad de Invitados</label>
+                    <input type="number" class="formulario__input" id="input__invitados" value="0" min="0">
+                    <span class="formulario__error" id="error__invitados"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- AREA DE TRABAJO FUTURA -->
+        <section class="seccion" id="sec__opciones" aria-disabled="true">
+            <div class="seccion__contenido">
+                <h2 class="seccion__titulo">Opciones de Solapa</h2>
+                <p style="font-size: 0.85rem; color: #636e72; text-align: center; padding: 2rem 0;">
+                    Complete los datos arriba para habilitar esta sección. <br>
+                    Este es un espacio reservado para futuras implementaciones.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer__main_row">
+            <div class="footer__col">
+                <span class="footer__label">TOTAL PRESUPUESTO</span>
+                <p class="footer__monto" id="total__final">$0</p>
+                <span class="footer__invitados" id="total__invitados_display">0 invitados</span>
+            </div>
+
+            <div class="footer__bonificado_container">
+                <div id="badge__promo" style="display: none; flex-direction: column; align-items: flex-end; gap: 2px;">
+                    <span class="precio__tachado">$600.000</span>
+                    <div class="badge__bonificado">
+                        <span class="badge__principal">¡BONIFICADO!</span>
+                        <span class="badge__subtexto">Beneficio desde 100 invitados</span>
+                    </div>
+                </div>
+                <div id="info__alquiler" style="text-align: right;">
+                    <span class="footer__label">ALQUILER SALÓN</span>
+                    <span class="footer__valor_salon">$600.000</span>
+                </div>
+                <span class="footer__validez">Válido hasta 01/02/2026</span>
+            </div>
+        </div>
+
+        <button class="btn__enviar" id="btn__whatsapp" disabled>GUARDAR PRESUPUESTO</button>
+    </footer>
+
+
+
+    <script src="js/solapa3.js"></script>
+</body>
+
+</html>

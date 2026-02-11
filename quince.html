@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Esquiu - Cotizador Detallado</title>
+    <link rel="stylesheet" href="css/quince.css">
+</head>
+
+<body>
+
+    <header>
+        <h1 class="header__titulo">La Esquiu Social & Eventos</h1>
+    </header>
+
+    <main id="app">
+        <section>
+            <div class="seccion__contenido">
+                <h2 class="seccion__titulo">Datos del Evento</h2>
+                <div class="campo">
+                    <label class="campo__etiqueta">Nombre del Cliente</label>
+                    <input type="text" class="campo__input" id="input__nombre" placeholder="Nombre completo">
+                </div>
+                <div class="opciones__grid">
+                    <div class="campo">
+                        <label class="campo__etiqueta">Fecha del Evento</label>
+                        <input type="date" class="campo__input" id="input__fecha">
+                    </div>
+                    <div class="campo">
+                        <label class="campo__etiqueta">WhatsApp (SIN CERO NI 15)</label>
+                        <div class="campo__whatsapp-wrapper">
+                            <input type="number" class="campo__input" id="input__whatsapp" placeholder="Ej: 3815411429">
+                        </div>
+                    </div>
+                </div>
+                <div class="opciones__grid">
+                    <div class="campo">
+                        <label class="campo__etiqueta">CANTIDAD ADOLESCENTES</label>
+                        <input type="number" class="campo__input" id="input__adolescentes" value="0" min="0">
+                    </div>
+                    <div class="campo">
+                        <label class="campo__etiqueta">CANTIDAD ADULTOS</label>
+                        <input type="number" class="campo__input" id="input__adultos" value="0" min="0">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec__recepcion" class="seccion--bloqueada">
+            <div class="seccion__contenido">
+                <div class="mensaje-bloqueo">Completa los datos arriba</div>
+                <h2 class="seccion__titulo">Recepción (Elegir 3)</h2>
+                <div class="opciones__grid" id="grid__recepcion"></div>
+            </div>
+        </section>
+
+        <section id="sec__adolescentes" class="seccion--bloqueada">
+            <div class="seccion__contenido">
+                <div class="mensaje-bloqueo">Completa los datos arriba</div>
+                <h2 class="seccion__titulo">Menú Adolescentes</h2>
+                <div id="grid__adolescentes" style="display: flex; flex-direction: column; gap: 0.8rem;"></div>
+            </div>
+        </section>
+
+        <section id="sec__mayores" class="seccion--bloqueada">
+            <div class="seccion__contenido">
+                <div class="mensaje-bloqueo">Completa los datos arriba</div>
+                <h2 class="seccion__titulo">Menú Mayores (ELIGE 1)</h2>
+                <div class="opciones__grid" id="grid__mayores"></div>
+            </div>
+        </section>
+
+        <section id="sec__adicionales" class="seccion--bloqueada">
+            <div class="seccion__contenido">
+                <div class="mensaje-bloqueo">Completa los datos arriba</div>
+                <h2 class="seccion__titulo">Adicionales</h2>
+                <div class="opciones__grid" id="grid__adicionales"></div>
+
+                <h2 class="seccion__titulo" style="margin-top: 1.2rem;">Madrugadores</h2>
+                <div class="opciones__grid" id="grid__madrugadores"></div>
+            </div>
+        </section>
+
+        <!-- Nueva Sección: Lo que incluye el presupuesto -->
+        <section class="incluye__container">
+            <span class="incluye__titulo">EL PRESUPUESTO INCLUYE:</span>
+            <ul class="incluye__lista">
+                <li class="incluye__item">Salon, Mobiliario, Manteleria y Vajilla Plato Principal Basico.</li>
+                <li class="incluye__item">Personal de Recepción, Mozos y Dj con Musica y Luces.</li>
+                <li class="incluye__item">Canilla Libre: Gaseosas regulares y Zero, Aguas con y sin Gas. Hielo</li>
+            </ul>
+
+            <ul class="clausulas__lista">
+                <li class="clausula__item">EL CLIENTE TIENE LA OBLIGACION DE RESPONDER X ROTURAS DE VAJILLAS,
+                    MANTELERIA, ETC. OCACIONADAS X SUS INVITADOS.</li>
+                <li class="clausula__item">Presupuesto valido hasta 01/02/2026, SUJETO A MODIFICACIONES</li>
+                <li class="clausula__item">El Evento se seña con el 30% del total del Evento.</li>
+                <li class="clausula__item">Cancelación Total hasta 10 Días anterior al Evento/ de 9 a 5 dias 10%
+                    adicional. De 22 a 05.00hs.</li>
+                <li class="clausula__item">CONSULTAR PRECIO VIGENTE DE GRUPO ELETROGENO (*)</li>
+                <li class="clausula__item">LAS SEÑAS o TARJETAS PAGAS, NO TIENEN DEVOLUCION</li>
+                <li class="clausula__item">LAS DECORACIONES SE REALIZAN DE 2 A 3HS ANTES DEL EVENTO.</li>
+                <li class="clausula__item">ESTE PRESUPUESTO CUENTA CON VAJILLA BASICA (SERVICIO CON 1 COPA X PERSONA)
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer__top">
+            <div class="footer__col">
+                <span class="footer__label">Subtotal Adolescentes</span>
+                <span class="footer__valor-monto" id="val_ado_total">$0</span>
+                <span class="footer__valor-tarjeta" id="val_ado_tarjeta">Tarjeta individual: $0</span>
+            </div>
+            <div class="footer__col" style="text-align: right;">
+                <span class="footer__label">Subtotal Mayores</span>
+                <span class="footer__valor-monto" id="val_may_total">$0</span>
+                <span class="footer__valor-tarjeta" id="val_may_tarjeta">Tarjeta invididual: $0</span>
+            </div>
+        </div>
+
+        <div class="footer__main-row">
+            <div class="footer__col">
+                <span class="total__label">Total Presupuesto</span>
+                <p class="total__monto" id="display__total">$0</p>
+                <span class="total__invitados" id="display__invitados">0 invitados</span>
+            </div>
+            <div class="footer__bonificado-container">
+                <div id="badge__promo" style="display: none; flex-direction: column; align-items: flex-end; gap: 2px;">
+                    <span class="precio-tachado">$600.000</span>
+                    <div class="badge--bonificado">
+                        <span class="badge__principal">¡BONIFICADO!</span>
+                        <span class="badge__subtexto">Beneficio desde 100 invitados</span>
+                    </div>
+                </div>
+                <div id="info__alquiler" style="text-align: right;">
+                    <span style="font-size: 0.75rem; font-weight: 600; opacity: 0.9;">Alquiler Salón: $600.000</span>
+                </div>
+                <span class="valid-until">Válido hasta 01/02/2026</span>
+            </div>
+        </div>
+
+        <a href="#" class="btn-enviar" id="btn_whatsapp">Guardar Presupuesto</a>
+    </footer>
+
+
+    <script src="js/quince.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Esquiu - Presupuesto Fiesta</title>
+    <link rel="stylesheet" href="css/fiesta.css">
+</head>
+
+<body>
+
+    <header>
+        <h1 class="header__titulo">La Esquiu Social & Eventos</h1>
+    </header>
+
+    <main id="app">
+        <!-- SECCION 1: DATOS -->
+        <section class="seccion">
+            <div class="seccion__contenido">
+                <h2 class="seccion__titulo">DATOS DEL EVENTO</h2>
+                <div class="formulario__campo">
+                    <label class="formulario__etiqueta">Nombre del Cliente</label>
+                    <input type="text" class="formulario__input" id="input__nombre" placeholder="Nombre completo">
+                    <span class="formulario__error" id="error__nombre"></span>
+                </div>
+                <div class="formulario__campo">
+                    <label class="formulario__etiqueta">Fecha del Evento</label>
+                    <input type="date" class="formulario__input" id="input__fecha">
+                    <span class="formulario__error" id="error__fecha"></span>
+                </div>
+                <div class="formulario__campo">
+                    <label class="formulario__etiqueta">WhatsApp (SIN CERO NI 15)</label>
+                    <input type="number" class="formulario__input" id="input__whatsapp" placeholder="Ej: 3815411429">
+                    <span class="formulario__error" id="error__whatsapp"></span>
+                </div>
+                <div class="formulario__campo">
+                    <label class="formulario__etiqueta">Cantidad de Invitados</label>
+                    <input type="number" class="formulario__input" id="input__invitados" value="0" min="0">
+                    <span class="formulario__error" id="error__invitados"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCION 2: DETALLE FIESTA -->
+        <section class="seccion" id="sec__detalle" aria-disabled="true">
+            <div class="seccion__overlay"><span class="overlay__mensaje">Complete los datos arriba</span></div>
+            <div class="seccion__contenido">
+                <h2 class="seccion__titulo">Detalle del Servicio - PROMO FIESTA</h2>
+
+                <span class="detalle__titulo">BOCADITO:</span>
+                <ul class="detalle__lista">
+                    <li class="detalle__item">Lengua a la Vinagreta con Panes</li>
+                </ul>
+
+                <span class="detalle__titulo">ISLAS:</span>
+                <ul class="detalle__lista">
+                    <li class="detalle__item">Pierna de Cerdo a la Mediterránea en panes y salsas varias</li>
+                </ul>
+
+                <span class="detalle__titulo">LUNCH EN MESA:</span>
+                <ul class="detalle__lista">
+                    <li class="detalle__item">Empanaditas (Empanadas de carne y pollo)</li>
+                    <li class="detalle__item">Pizzetas: Variedades de Pizzetas Gourmet</li>
+                </ul>
+
+                <h2 class="seccion__titulo" style="margin-top: 2rem;">El Presupuesto Incluye</h2>
+                <ul class="info__lista">
+                    <li class="info__item">Personal de Recepción, Mozos, Alquiler de Salón, Mobiliario, Vajilla.</li>
+                    <li class="info__item">Música, Luces, DJ + Pantallas.</li>
+                    <li class="info__item">Canilla Libre: Gaseosas, Aguas con y sin Gas.</li>
+                </ul>
+
+                <div class="clausula__lista">
+                    <div class="clausula__item">Presupuesto válido hasta 01/02/2026.</div>
+                    <div class="clausula__item">PROMO!!! Vigente para todos los Días.</div>
+                    <div class="clausula__item">Seña del 25% del total del Evento.</div>
+                    <div class="clausula__item">Cancelación total 10 días antes.</div>
+                    <div class="clausula__item">Vajilla básica (1 copa por persona).</div>
+                    <div class="clausula__item">Salón $600.000. Bonificado desde 100 tarjetas.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer__main_row">
+            <div class="footer__col">
+                <span class="footer__label">TOTAL PRESUPUESTO</span>
+                <p class="footer__monto" id="total__final">$0</p>
+                <span class="footer__invitados" id="total__invitados_display">0 invitados</span>
+            </div>
+
+            <div class="footer__bonificado_container">
+                <div id="badge__promo" style="display: none; flex-direction: column; align-items: flex-end; gap: 2px;">
+                    <span class="precio__tachado">$600.000</span>
+                    <div class="badge__bonificado">
+                        <span class="badge__principal">¡BONIFICADO!</span>
+                        <span class="badge__subtexto">Beneficio desde 100 invitados</span>
+                    </div>
+                </div>
+                <div id="info__alquiler" style="text-align: right;">
+                    <span class="footer__label">ALQUILER SALÓN</span>
+                    <span class="footer__valor_salon">$600.000</span>
+                </div>
+                <span class="footer__validez">Válido hasta 01/02/2026</span>
+            </div>
+        </div>
+
+        <button class="btn__enviar" id="btn__whatsapp" disabled>GUARDAR PRESUPUESTO</button>
+    </footer>
+
+
+    <script src="js/fiesta.js"></script>
+</body>
+
+</html>
